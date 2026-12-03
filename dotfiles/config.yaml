@@ -10,6 +10,9 @@ config:
   showdiff: true
 
 dotfiles:
+  f_folio_page_macos:
+    src: macos/quickshell/folio/Page.qml
+    dst: ~/.config/quickshell/folio/Page.qml
   f_fish_config:
     src: common/fish/config.fish
     dst: ~/.config/fish/config.fish
@@ -116,7 +119,7 @@ dotfiles:
     src: arch/quickshell/folio-platform
     dst: ~/.config/quickshell/folio/platform
   d_folio_platform_macos:
-    src: macos/quickshell/folio-platform
+    src: macos/quickshell/folio-platform-m05
     dst: ~/.config/quickshell/folio/platform
   d_fonts:
     src: common/fonts
@@ -202,6 +205,7 @@ profiles:
     include:
       - common
     dotfiles:
+      - f_folio_page_macos
       - f_aerospace_config
       - f_karabiner_config
       - d_folio
@@ -214,3 +218,4 @@ profiles:
     dotfiles:
       - f_sway_workstation_outputs
       - f_sway_workstation_session
+  

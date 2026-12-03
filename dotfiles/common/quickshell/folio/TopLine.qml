@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import "RailLogic.js" as RailLogic
 import "Logic.js" as Logic
 import "platform"
@@ -11,53 +12,51 @@ Surface {
     readonly property real u: Theme.unit(screen)
     readonly property string here: Desktop.showing[screen.name] ?? ""
     readonly property var desks: RailLogic.workspaceNames(Desktop.workspaces, screen.name, Desktop.occupied)
-    readonly property var lit: Desktop.windows.find(w => w.focused && w.workspace === line.here) ?? null
     readonly property var player: Media.player
     property string tip: ""
     property real tipX: 0
-    readonly property bool notched: notchRight > notchLeft
-    readonly property real room: (notched ? width - notchRight : width) - 2 * 36 * u
+    property bool calendar: false
+    property date month: new Date()
+    readonly property real room: width - 32 * u
     function say(word, text: string): void {
         tip = word.hovered ? text : "";
         if (word.hovered)
             tipX = word.mapToItem(null, word.width / 2, 0).x;
     }
+
+    mask: Region {
+    Region {
+        item: deskRow
+    }
+    Region {
+        item: status
+    }
+    }
+
     anchors {
         left: true
         right: true
         top: true
     }
-    implicitHeight: 60 * u
-    color: "transparent"
+    margins {
+        top: 0
+    }
+    implicitHeight: 45 * u
+
+    color: Theme.bg
+
+    SystemClock {
+        id: clock
+        precision: SystemClock.Seconds
+    }
+
     onDesksChanged: Desktop.noteWaiting(Desktop.workspaces.filter(w => w.urgent).map(w => w.name))
 
     Row {
-        id: who
-        x: line.notched ? deskRow.x + deskRow.width + deskRow.gap / 2 : 36 * line.u
+        id: deskRow
+        x: 30 * line.u
         anchors.verticalCenter: parent.verticalCenter
         spacing: 14 * line.u
-        readonly property var words: line.lit ? Logic.inFocus(line.lit.app, line.lit.title) : ["", ""]
-        Small {
-            screen: line.screen
-            visible: text.length > 0 && !line.notched
-            text: who.words[0]
-        }
-        Small {
-            screen: line.screen
-            lit: false
-            visible: text.length > 0
-            width: Math.max(0, Math.min(implicitWidth, line.width * 0.14, line.notched ? line.notchLeft - who.x - deskRow.gap / 2 : Infinity))
-            elide: Text.ElideRight
-            text: who.words[1]
-        }
-    }
-
-    Row {
-        id: deskRow
-        readonly property real gap: 48 * line.u
-        x: line.notched ? 36 * line.u : Math.round(Math.max(who.x + who.width + gap, Math.min((line.width - width) / 2, status.x - gap - width)))
-        anchors.verticalCenter: parent.verticalCenter
-        spacing: 38 * line.u
         Repeater {
             id: deskItems
             model: line.desks
@@ -70,7 +69,7 @@ Surface {
                 height: label.height
                 Row {
                     id: label
-                    spacing: 6 * line.u
+                    spacing: 4 * line.u
                     Text {
                         text: desk.modelData
                         color: name.color
@@ -110,7 +109,7 @@ Surface {
                 }
                 MouseArea {
                     anchors.fill: parent
-                    anchors.margins: -10 * line.u
+                    anchors.margins: -5 * line.u
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: Desktop.goTo(desk.modelData)
@@ -148,14 +147,14 @@ Surface {
         id: status
         anchors {
             right: parent.right
-            rightMargin: 36 * line.u
+            rightMargin: 30 * line.u
             verticalCenter: parent.verticalCenter
         }
-        spacing: 26 * line.u
+        spacing: 12 * line.u
         Row {
             visible: line.player !== null
             anchors.verticalCenter: parent.verticalCenter
-            spacing: 10 * line.u
+            spacing: 6 * line.u
             Small {
                 id: playWord
                 anchors.verticalCenter: parent.verticalCenter
@@ -178,7 +177,7 @@ Surface {
                 anchors.baseline: playWord.baseline
                 screen: line.screen
                 link: true
-                width: Math.max(0, Math.min(implicitWidth, 300 * line.u, line.room - rest.width - status.spacing - playWord.width - 40 * line.u))
+                width: Math.max(0, Math.min(implicitWidth, 300 * line.u, line.room - rest.width - status.spacing - playWord.width - 24 * line.u))
                 elide: Text.ElideRight
                 text: line.player?.trackTitle || line.player?.identity || ""
                 onPressed: event => {
@@ -194,15 +193,7 @@ Surface {
         Row {
             id: rest
             anchors.verticalCenter: parent.verticalCenter
-            spacing: status.spacing
-            Tray {
-                anchors.verticalCenter: parent.verticalCenter
-                screen: line.screen
-                onTipped: (text, x) => {
-                    line.tip = text;
-                    line.tipX = x;
-                }
-            }
+            spacing: 12 * line.u
             Small {
                 anchors.verticalCenter: parent.verticalCenter
                 screen: line.screen
@@ -240,26 +231,6 @@ Surface {
                 onPressed: Machine.open("network")
             }
             Small {
-                id: vpnWord
-                visible: Machine.vpn !== null
-                anchors.verticalCenter: parent.verticalCenter
-                screen: line.screen
-                link: true
-                text: "vpn"
-                onHoveredChanged: line.say(vpnWord, Machine.vpn?.detail ?? "")
-                onPressed: Machine.open("vpn")
-            }
-            Small {
-                id: bluetoothWord
-                visible: Machine.bluetooth !== null
-                anchors.verticalCenter: parent.verticalCenter
-                screen: line.screen
-                link: true
-                text: "bt " + (Machine.bluetooth?.count ?? "")
-                onHoveredChanged: line.say(bluetoothWord, Machine.bluetooth?.detail ?? "")
-                onPressed: Machine.open("bluetooth")
-            }
-            Small {
                 id: batteryWord
                 visible: Machine.battery !== null
                 anchors.verticalCenter: parent.verticalCenter
@@ -270,6 +241,126 @@ Surface {
                 text: Machine.battery ? "bat " + Machine.battery.percent + (Machine.battery.charging ? "+" : "") : ""
                 onHoveredChanged: line.say(batteryWord, Machine.battery?.detail ?? "")
                 onPressed: Machine.open("battery")
+            }
+            Small {
+                screen: line.screen
+                link: true
+                lit: false
+                text: Qt.locale("C").toString(clock.date, "ddd d MMM")
+                onPressed: time.pressed(null)
+            }
+            Small {
+                id: time
+                screen: line.screen
+                link: true
+                lit: false
+                text: Qt.formatDateTime(clock.date, "HH:mm:ss")
+                onPressed: {
+                    line.month = new Date();
+                    line.calendar = !line.calendar;
+                }
+            }
+        }
+    }
+
+    Sheet {
+        id: almanac
+        readonly property int firstDay: Qt.locale().firstDayOfWeek % 7
+        readonly property real cell: 3 * Theme.small(line.screen)
+        anchor.window: line
+        anchor.rect.x: Math.round(line.width - implicitWidth - 16 * line.u)
+        anchor.rect.y: Math.round(line.height + 6 * line.u)
+        visible: line.calendar
+        pad: 22 * line.u
+        onVisibleChanged: {
+            if (!visible)
+                line.calendar = false;
+        }
+        Column {
+            spacing: 12 * line.u
+            Row {
+                spacing: 24 * line.u
+                Small {
+                    screen: line.screen
+                    link: true
+                    width: almanac.cell * 5
+                    text: Qt.formatDate(line.month, "MMMM yyyy")
+                    onPressed: line.month = new Date()
+                }
+                Small {
+                    screen: line.screen
+                    link: true
+                    text: "←"
+                    onPressed: line.month = new Date(line.month.getFullYear(), line.month.getMonth() - 1, 1)
+                }
+                Small {
+                    screen: line.screen
+                    link: true
+                    text: "→"
+                    onPressed: line.month = new Date(line.month.getFullYear(), line.month.getMonth() + 1, 1)
+                }
+            }
+            Row {
+                Repeater {
+                    model: 8
+                    Small {
+                        required property int index
+                        screen: line.screen
+                        lit: false
+                        width: almanac.cell
+                        horizontalAlignment: Text.AlignRight
+                        text: index === 0 ? "wk" : Qt.locale("C").dayName((almanac.firstDay + index - 1) % 7, Locale.ShortFormat).slice(0, 2)
+                    }
+                }
+            }
+            Column {
+                spacing: 6 * line.u
+                Repeater {
+                    model: RailLogic.monthWeeks(line.month.getFullYear(), line.month.getMonth(), almanac.firstDay, clock.date)
+                    Row {
+                        id: week
+                        required property var modelData
+                        Small {
+                            screen: line.screen
+                            lit: false
+                            opacity: 0.6
+                            width: almanac.cell
+                            horizontalAlignment: Text.AlignRight
+                            text: week.modelData.week
+                        }
+                        Repeater {
+                            model: week.modelData.days
+                            Item {
+                                id: day
+                                required property var modelData
+                                width: almanac.cell
+                                height: number.height
+                                Rectangle {
+                                    visible: day.modelData.today
+                                    anchors.right: parent.right
+                                    anchors.rightMargin: -5 * line.u
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    width: number.implicitWidth + 10 * line.u
+                                    height: parent.height + 6 * line.u
+                                    color: Theme.fg
+                                }
+                                Small {
+                                    id: number
+                                    screen: line.screen
+                                    width: parent.width
+                                    horizontalAlignment: Text.AlignRight
+                                    color: day.modelData.today ? Theme.bg : (day.modelData.inMonth ? Theme.fg : Theme.faint)
+                                    text: day.modelData.day
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            Small {
+                screen: line.screen
+                lit: false
+                text: Qt.formatDateTime(clock.date, "dddd d MMMM") + " · week " + RailLogic.isoWeek(clock.date)
             }
         }
     }

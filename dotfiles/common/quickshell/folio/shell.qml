@@ -20,13 +20,7 @@ ShellRoot {
                     screen: modelData
                 }
             }
-            Variants {
-                model: Quickshell.screens
-                BottomLine {
-                    required property var modelData
-                    screen: modelData
-                }
-            }
+
             Variants {
                 model: Quickshell.screens
                 Ring {
