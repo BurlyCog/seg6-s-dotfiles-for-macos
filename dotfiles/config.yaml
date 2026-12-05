@@ -127,9 +127,6 @@ dotfiles:
   d_fonts_macos:
     src: common/fonts
     dst: ~/Library/Fonts/dotfiles
-  f_launchd_folio:
-    src: macos/launchd/space.seg6.folio.plist
-    dst: ~/Library/LaunchAgents/space.seg6.folio.plist
   f_bin_desktop_menu:
     src: arch/bin/desktop-menu
     dst: ~/.local/bin/desktop-menu
@@ -211,7 +208,6 @@ profiles:
       - d_folio
       - d_folio_platform_macos
       - d_fonts_macos
-      - f_launchd_folio
   workstation:
     include:
       - arch
