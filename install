@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-REPO=${DOTFILES_REPO:-https://github.com/seg6/dotfiles}
+REPO=${DOTFILES_REPO:-https://github.com/BurlyCog/seg6-s-dotfiles-for-macos.git}
 
 if [[ $(id -u) -eq 0 ]]; then
     TARGET_USER=${TARGET_USER:-${SUDO_USER:-}}
