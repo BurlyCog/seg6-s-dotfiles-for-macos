@@ -18,7 +18,7 @@ command -v dotdrop >/dev/null 2>&1 || die "Dotdrop is not installed."
 [[ -d "$REPO_ROOT/dotfiles/macos/quickshell/folio-platform-m05" ]] || die "macOS m05 platform source is missing."
 [[ ! -e "$STATE_DIR" ]] || die "A Folio install backup already exists at $STATE_DIR. Run uninstall-folio-macos.sh first, or inspect that backup before proceeding."
 
-DOTDROP_ARGS=(-c "$CONFIG" -p macos d_folio d_folio_platform_macos)
+DOTDROP_ARGS=(-c "$CONFIG" -p macos f_folio_page_macos d_folio d_folio_platform_macos)
 
 printf '\nPreview: only these Dotdrop entries will be installed:\n'
 printf '  d_folio\n  d_folio_platform_macos\n\n'
