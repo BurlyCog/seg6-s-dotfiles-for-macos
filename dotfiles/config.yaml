@@ -202,11 +202,11 @@ profiles:
     include:
       - common
     dotfiles:
-      - f_folio_page_macos
       - f_aerospace_config
       - f_karabiner_config
       - d_folio
       - d_folio_platform_macos
+      - f_folio_page_macos
       - d_fonts_macos
   workstation:
     include:
