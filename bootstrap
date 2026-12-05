@@ -129,26 +129,8 @@ configure_login_shell() {
 
 case $(uname -s) in
     Darwin)
-        if ! command -v brew >/dev/null 2>&1; then
-            for brew_prefix in /opt/homebrew /usr/local; do
-                if [[ -x $brew_prefix/bin/brew ]]; then
-                    PATH=$brew_prefix/bin:$brew_prefix/sbin:$PATH
-                    export PATH
-                    break
-                fi
-            done
-        fi
-        brew bundle --file="$DOTFILES_DIR/packages/Brewfile"
-        device_profile=$(hostname -s)
-        if [[ -f $DOTFILES_DIR/packages/Brewfile.$device_profile ]]; then
-            brew bundle --file="$DOTFILES_DIR/packages/Brewfile.$device_profile"
-        fi
-        profile=macos
-        if profile_exists "$DOTFILES_DIR/dotfiles/config.yaml" "$device_profile"; then
-            profile=$device_profile
-        fi
-        "$DOTFILES_DIR/tools/macos-defaults"
-        write_agent_config '"~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"'
+        printf '%s\\n' 'bootstrap: macOS is managed by ./install-macos.sh; Quickshell is installed separately from its own repository.' >&2
+        exit 1
         ;;
     Linux)
         if [[ ! -f /etc/arch-release ]]; then
