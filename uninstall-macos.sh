@@ -23,7 +23,10 @@ command -v dotdrop >/dev/null 2>&1 || die "Dotdrop is required to restore the ma
 
 DOTDROP_ARGS=(-c "$REPO_ROOT/dotfiles/config.yaml" -p "$PROFILE")
 if [[ "$MODE" == folio ]]; then
-    DOTDROP_ARGS+=(d_folio d_folio_platform_macos f_folio_page_macos)
+    # Uninstall nested targets before their parent directory. Dotdrop processes
+    # explicit keys in order; removing d_folio first makes the still-managed
+    # platform directory appear as a special/unmanaged entry.
+    DOTDROP_ARGS+=(d_folio_platform_macos f_folio_page_macos d_folio)
 fi
 
 printf '\nDotdrop uninstall preview (%s mode):\n' "$MODE"
