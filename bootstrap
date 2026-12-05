@@ -129,7 +129,7 @@ configure_login_shell() {
 
 case $(uname -s) in
     Darwin)
-        printf '%s\\n' 'bootstrap: macOS is managed by ./install-macos.sh; Quickshell is installed separately from its own repository.' >&2
+        printf '%s\n' 'bootstrap: macOS is managed by ./install-macos.sh; Quickshell is installed separately from its own repository.' >&2
         exit 1
         ;;
     Linux)
