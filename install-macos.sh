@@ -40,7 +40,7 @@ fi
 
 DOTDROP_ARGS=(-c "$CONFIG" -p macos)
 if [[ "$MODE" == folio ]]; then
-    DOTDROP_ARGS+=(f_folio_page_macos d_folio d_folio_platform_macos)
+    DOTDROP_ARGS+=(d_folio d_folio_platform_macos f_folio_page_macos)
 fi
 
 printf '\nDotdrop preview (%s mode):\n' "$MODE"
