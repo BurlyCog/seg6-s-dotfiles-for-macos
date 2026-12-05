@@ -83,7 +83,7 @@ if [[ "$MODE" == full ]]; then
     fi
 
     : > "$STATE_DIR/dotdrop-applied"
-    if ! dotdrop install "${DOTDROP_ARGS[@]}" --showdiff --no-prompt; then
+    if ! dotdrop install "${DOTDROP_ARGS[@]}" --showdiff --force; then
         die "Dotdrop installation failed. State and Dotdrop backups were retained for inspection; run the uninstaller to roll back partial changes."
     fi
 
@@ -119,7 +119,7 @@ if [[ "$MODE" == full ]]; then
     fi
 else
     : > "$STATE_DIR/dotdrop-applied"
-    if ! dotdrop install "${DOTDROP_ARGS[@]}" --showdiff --no-prompt; then
+    if ! dotdrop install "${DOTDROP_ARGS[@]}" --showdiff --force; then
         die "Folio installation failed. Dotdrop backups and state were retained for inspection; run the uninstaller to roll back partial changes."
     fi
 fi
