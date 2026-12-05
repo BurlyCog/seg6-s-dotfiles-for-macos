@@ -85,6 +85,7 @@ if [[ "$MODE" == full ]]; then
     if ! dotdrop install "${DOTDROP_ARGS[@]}" --showdiff --no-prompt; then
         die "Dotdrop installation failed. State and Dotdrop backups were retained for inspection."
     fi
+    : > "$STATE_DIR/dotdrop-applied"
 
     if confirm "Apply the repository's macOS system defaults?"; then
         "$REPO_ROOT/tools/macos-defaults"
@@ -120,6 +121,7 @@ else
     if ! dotdrop install "${DOTDROP_ARGS[@]}" --showdiff --no-prompt; then
         die "Folio installation failed. Dotdrop backups and state were retained for inspection."
     fi
+    : > "$STATE_DIR/dotdrop-applied"
 fi
 
 : > "$STATE_DIR/installed"
