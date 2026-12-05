@@ -12,7 +12,7 @@ confirm() {
 }
 
 [[ "$(uname -s)" == Darwin ]] || die "This uninstaller supports macOS only."
-[[ -d "$STATE_DIR" && -f "$STATE_DIR/installation-mode" && -f "$STATE_DIR/installed-profile" ]] || die "No Seg6 Dotfiles installation state found."
+[[ -d "$STATE_DIR" && -f "$STATE_DIR/installation-mode" && -f "$STATE_DIR/installed-profile" && -f "$STATE_DIR/dotdrop-applied" ]] || die "No Seg6 Dotfiles installation state found."
 MODE="$(cat "$STATE_DIR/installation-mode")"
 PROFILE="$(cat "$STATE_DIR/installed-profile")"
 REPO_ROOT="$(cat "$STATE_DIR/repository-root")"
@@ -53,7 +53,7 @@ if [[ "$MODE" == full ]]; then
     for tool in theme ws; do
         target="$HOME/.local/bin/$tool"
         if [[ -f "$BACKUPS/go-tools/$tool.present" ]]; then
-            cp -p "$BACKUPS/go-tools/$tool" "$target"
+            cp -pP "$BACKUPS/go-tools/$tool" "$target"
         else
             rm -f "$target"
         fi
