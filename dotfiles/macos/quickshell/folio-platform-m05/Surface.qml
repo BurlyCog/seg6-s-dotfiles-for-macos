@@ -14,10 +14,11 @@ PanelWindow {
     readonly property real notchRight: 0
 
 WlrLayershell.layer:
-    layer === "page" ? WlrLayer.Background :
-    layer === "overlay" ? WlrLayer.Overlay :
-    (layer === "above" || layer === "line") ? WlrLayer.Top :
-    WlrLayer.Bottom
+        layer === "page" ? WlrLayer.Background :
+        layer === "overlay" ? WlrLayer.Top :
+        layer === "above" ? WlrLayer.Top :
+        layer === "line" ? WlrLayer.Bottom :
+        WlrLayer.Bottom
 
     focusable: keyboard
 

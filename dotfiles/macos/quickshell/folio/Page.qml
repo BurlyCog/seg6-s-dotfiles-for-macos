@@ -6,7 +6,7 @@ import "platform"
 
 Surface {
     id: page
-    layer: "above"
+    layer: "page"
     visible: bare
 
     readonly property real u: Theme.unit(screen)
