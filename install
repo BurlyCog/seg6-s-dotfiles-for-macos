@@ -62,7 +62,7 @@ add_homebrew_to_path() {
 
 case $(uname -s) in
     Darwin)
-        printf '%s\\n' 'Use ./install-macos.sh full for macOS. This legacy bootstrap entry point is Linux-only.' >&2
+        printf '%s\n' 'Use ./install-macos.sh full for macOS. This legacy bootstrap entry point is Linux-only.' >&2
         exit 1
         ;;
     Linux)
