@@ -42,7 +42,9 @@ The full bundle installs Karabiner-Elements. Approve its macOS background and in
 
 ### Permissions and system settings
 
-The installer previews Dotdrop changes before applying them. Full mode separately asks before applying `tools/macos-defaults`. That script changes keyboard repeat, trackpad, Finder, Dock, menu bar, Spotlight, and screenshot settings. Review the script before accepting.
+The installer previews Dotdrop changes before applying them. Full mode separately asks before applying `tools/macos-defaults`. That script changes keyboard repeat, trackpad, Finder, Dock, menu bar, Spotlight, and screenshot settings. 
+- Review the script before accepting. 
+- Disable Transparency in Macos.
 
 ## Installation
 
