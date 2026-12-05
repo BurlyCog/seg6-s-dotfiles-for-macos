@@ -82,10 +82,10 @@ if [[ "$MODE" == full ]]; then
         : > "$BACKUPS/screenshots-directory-existed"
     fi
 
-    if ! dotdrop install "${DOTDROP_ARGS[@]}" --showdiff --no-prompt; then
-        die "Dotdrop installation failed. State and Dotdrop backups were retained for inspection."
-    fi
     : > "$STATE_DIR/dotdrop-applied"
+    if ! dotdrop install "${DOTDROP_ARGS[@]}" --showdiff --no-prompt; then
+        die "Dotdrop installation failed. State and Dotdrop backups were retained for inspection; run the uninstaller to roll back partial changes."
+    fi
 
     if confirm "Apply the repository's macOS system defaults?"; then
         "$REPO_ROOT/tools/macos-defaults"
@@ -118,10 +118,10 @@ if [[ "$MODE" == full ]]; then
         fish -lc 'functions -q fisher; or begin; curl -fsSL https://raw.githubusercontent.com/jorgebucaran/fisher/4.4.8/functions/fisher.fish | source; fisher install jorgebucaran/fisher@4.4.8; end; fisher update'
     fi
 else
-    if ! dotdrop install "${DOTDROP_ARGS[@]}" --showdiff --no-prompt; then
-        die "Folio installation failed. Dotdrop backups and state were retained for inspection."
-    fi
     : > "$STATE_DIR/dotdrop-applied"
+    if ! dotdrop install "${DOTDROP_ARGS[@]}" --showdiff --no-prompt; then
+        die "Folio installation failed. Dotdrop backups and state were retained for inspection; run the uninstaller to roll back partial changes."
+    fi
 fi
 
 : > "$STATE_DIR/installed"
