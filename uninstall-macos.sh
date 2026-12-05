@@ -30,7 +30,7 @@ printf '\nDotdrop uninstall preview (%s mode):\n' "$MODE"
 dotdrop uninstall "${DOTDROP_ARGS[@]}" --dry
 confirm "Restore the pre-install configuration?" || { printf 'Cancelled; nothing was changed.\n'; exit 0; }
 
-dotdrop uninstall "${DOTDROP_ARGS[@]}" --no-prompt
+dotdrop uninstall "${DOTDROP_ARGS[@]}" --force
 
 if [[ "$MODE" == full ]]; then
     if [[ -f "$STATE_DIR/system-defaults-applied" ]]; then
