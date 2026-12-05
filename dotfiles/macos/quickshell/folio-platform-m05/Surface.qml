@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-// Folio surface implemented using the fork's macOS layer-shell support.
+// Folio surfaces use macOS window levels through the fork's layer-shell bridge.
 PanelWindow {
     id: surface
 
@@ -13,11 +13,12 @@ PanelWindow {
     readonly property real notchLeft: 0
     readonly property real notchRight: 0
 
-WlrLayershell.layer:
-    layer === "page" ? WlrLayer.Background :
-    layer === "overlay" ? WlrLayer.Overlay :
-    (layer === "above" || layer === "line") ? WlrLayer.Top :
-    WlrLayer.Bottom
+    WlrLayershell.layer:
+        layer === "page" ? WlrLayer.Background :
+        layer === "overlay" ? WlrLayer.Top :
+        layer === "above" ? WlrLayer.Top :
+        layer === "line" ? WlrLayer.Bottom :
+        WlrLayer.Bottom
 
     focusable: keyboard
 
