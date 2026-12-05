@@ -60,6 +60,7 @@ The full installer checks prerequisites, installs the Homebrew bundle, previews 
 ### Folio-only installation
 
 ```bash
+chmod +x install-macos.sh uninstall-macos.sh
 ./install-macos.sh folio
 ```
 
