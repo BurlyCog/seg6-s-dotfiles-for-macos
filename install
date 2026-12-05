@@ -62,20 +62,8 @@ add_homebrew_to_path() {
 
 case $(uname -s) in
     Darwin)
-        if ! command -v git >/dev/null 2>&1; then
-            printf '%s\n' 'Installing Xcode Command Line Tools...'
-            xcode-select --install
-            printf '%s\n' 'Re-run this script after the installation completes.'
-            exit 0
-        fi
-        add_homebrew_to_path || true
-        if ! command -v brew >/dev/null 2>&1; then
-            run_as_user /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-            if ! add_homebrew_to_path; then
-                printf '%s\n' 'install: Homebrew was installed but brew is not available on PATH' >&2
-                exit 1
-            fi
-        fi
+        printf '%s\\n' 'Use ./install-macos.sh full for macOS. This legacy bootstrap entry point is Linux-only.' >&2
+        exit 1
         ;;
     Linux)
         if [[ ! -f /etc/arch-release ]]; then
