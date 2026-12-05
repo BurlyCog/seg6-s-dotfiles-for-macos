@@ -12,7 +12,7 @@ confirm() {
 }
 
 [[ "$(uname -s)" == Darwin ]] || die "This uninstaller supports macOS only."
-[[ -d "$STATE_DIR" && -f "$STATE_DIR/installation-mode" ]] || die "No Seg6 Dotfiles installation state found."
+[[ -d "$STATE_DIR" && -f "$STATE_DIR/installation-mode" && -f "$STATE_DIR/installed-profile" ]] || die "No Seg6 Dotfiles installation state found."
 MODE="$(cat "$STATE_DIR/installation-mode")"
 PROFILE="$(cat "$STATE_DIR/installed-profile")"
 REPO_ROOT="$(cat "$STATE_DIR/repository-root")"
@@ -23,7 +23,7 @@ command -v dotdrop >/dev/null 2>&1 || die "Dotdrop is required to restore the ma
 
 DOTDROP_ARGS=(-c "$REPO_ROOT/dotfiles/config.yaml" -p "$PROFILE")
 if [[ "$MODE" == folio ]]; then
-    DOTDROP_ARGS+=(f_folio_page_macos d_folio d_folio_platform_macos)
+    DOTDROP_ARGS+=(d_folio d_folio_platform_macos f_folio_page_macos)
 fi
 
 printf '\nDotdrop uninstall preview (%s mode):\n' "$MODE"
