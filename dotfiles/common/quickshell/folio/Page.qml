@@ -6,7 +6,7 @@ import "platform"
 
 Surface {
     id: page
-    layer: page.bare ? "above" : "page"    
+    layer: "page" 
     readonly property real u: Theme.unit(screen)
     readonly property string here: Desktop.showing[screen.name] ?? ""
     readonly property bool bare: !Desktop.windows.some(w => w.workspace === page.here)
