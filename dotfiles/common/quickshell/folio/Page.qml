@@ -6,7 +6,7 @@ import "platform"
 
 Surface {
     id: page
-    layer: "page"
+    layer: page.bare ? "above" : "page"    
     readonly property real u: Theme.unit(screen)
     readonly property string here: Desktop.showing[screen.name] ?? ""
     readonly property bool bare: !Desktop.windows.some(w => w.workspace === page.here)
@@ -236,7 +236,13 @@ Surface {
         }
     }
     Item {
-        id: views
+        id: 
+
+        MouseArea {
+        anchors.fill: parent
+        z: -1
+        onClicked: console.log("VIEWS AREA CLICKED")
+        }
         anchors.fill: parent
         opacity: page.bare && page.view !== "words" ? 1 : 0
         visible: opacity > 0
@@ -315,4 +321,5 @@ Surface {
             }
         }
     }
+    
 }

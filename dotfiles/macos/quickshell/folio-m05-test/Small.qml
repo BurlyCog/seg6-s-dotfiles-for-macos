@@ -41,7 +41,14 @@ Text {
         hoverEnabled: true
         acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
         cursorShape: Qt.PointingHandCursor
-        onClicked: event => word.pressed(event)
+        onPressed: event => {
+    console.log("SELECTOR PRESSED:", word.text)
+}
+
+onClicked: event => {
+    console.log("SELECTOR CLICKED:", word.text)
+    word.pressed(event)
+}
         onWheel: event => word.wheeled(event)
     }
 }

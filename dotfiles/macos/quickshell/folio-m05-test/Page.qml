@@ -6,7 +6,7 @@ import "platform"
 
 Surface {
     id: page
-    layer: "above"
+    layer: page.bare ? "above" : "page"
     visible: bare
 
     readonly property real u: Theme.unit(screen)
@@ -248,6 +248,11 @@ onClicked: {
     }
     Item {
         id: views
+        MouseArea {
+    a   nchors.fill: parent
+        z: -1
+    o   nClicked: console.log("VIEWS AREA CLICKED")
+        }
         anchors.fill: parent
         opacity: page.bare && page.view !== "words" ? 1 : 0
         visible: opacity > 0

@@ -7,7 +7,10 @@ import "RailLogic.js" as RailLogic
 
 Surface {
     id: line
-    layer: "line"
+    // On macOS, Surface maps this to WlrLayer.Overlay, which is above the
+    // system menu bar. TopLine remains on WlrLayer.Top below the menu bar.
+    layer: "overlay"
+    persistent: true
     readonly property real u: Theme.unit(screen)
     readonly property var notes: Notices.live.values
     readonly property var note: notes.length > 0 ? notes[notes.length - 1] : null

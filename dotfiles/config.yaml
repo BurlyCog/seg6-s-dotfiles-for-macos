@@ -119,8 +119,11 @@ dotfiles:
     src: arch/quickshell/folio-platform
     dst: ~/.config/quickshell/folio/platform
   d_folio_platform_macos:
-    src: macos/quickshell/folio-platform-m05
+    src: macos/quickshell/folio-m05-test/platform
     dst: ~/.config/quickshell/folio/platform
+  f_folio_macos_shortcuts:
+    src: macos/quickshell/shortcuts.json
+    dst: ~/.config/quickshell-macos/shortcuts.json
   d_fonts:
     src: common/fonts
     dst: ~/.local/share/fonts/dotfiles
@@ -206,6 +209,7 @@ profiles:
       - f_karabiner_config
       - d_folio
       - d_folio_platform_macos
+      - f_folio_macos_shortcuts
       - f_folio_page_macos
       - d_fonts_macos
   workstation:

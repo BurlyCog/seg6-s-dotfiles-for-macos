@@ -1,0 +1,8 @@
+{
+  "folioAsk": "cmd+enter",
+  "folioClipboard": "alt+shift+v",
+  "folioNext": "alt+0x32",
+  "folioPrev": "alt+shift+0x32",
+  "folioKeys": "alt+0x2C",
+  "folioLock": "alt+escape"
+}
