@@ -56,7 +56,6 @@ Scope {
         } else if (result.kind === "command") {
             const player = Media.player;
             switch (result.command) {
-                break;
             case "quiet":
                 Notices.quiet = true;
                 break;
