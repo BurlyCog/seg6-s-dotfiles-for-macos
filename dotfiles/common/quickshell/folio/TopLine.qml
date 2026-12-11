@@ -8,7 +8,7 @@ import "platform"
 
 Surface {
     id: line
-    layer: "line"
+    layer: "underNotifications"
     readonly property real u: Theme.unit(screen)
     readonly property string here: Desktop.showing[screen.name] ?? ""
     readonly property var desks: RailLogic.workspaceNames(Desktop.workspaces, screen.name, Desktop.occupied)

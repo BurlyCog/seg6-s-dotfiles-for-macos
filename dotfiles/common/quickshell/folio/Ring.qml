@@ -1,4 +1,3 @@
-
 pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
@@ -23,21 +22,23 @@ Surface {
     readonly property var focused: RingState.now
 
     Rectangle {
-    x: ring.focused.x - ring.screen.x
-    y: ring.focused.y - ring.screen.y
-    width: ring.focused.width
-    height: ring.focused.height
+        x: ring.focused.x - ring.screen.x
+        y: ring.focused.y - ring.screen.y
+        width: ring.focused.width
+        height: ring.focused.height
 
-    visible: RingState.lit &&
-             ring.focused.width > 0 &&
-             ring.focused.height > 0
+        visible: RingState.lit &&
+                 ring.focused.width > 0 &&
+                 ring.focused.height > 0
 
-    color: "transparent"
+        color: "transparent"
 
-    border.color: Theme.dim
-    border.width: 1
+        border {
+            color: "#ff0000"
+            width: 3
+        }
 
-    radius: Desktop.windowCorner
-    antialiasing: false
-}
+        radius: 0
+        antialiasing: true
+    }
 }
