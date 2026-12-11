@@ -127,7 +127,7 @@ DeskState {
     }
     property Timer watch: Timer {
         interval: desktop.calm.running ? 16 : 100
-        running: desktop.inFocus !== null && !ShellState.locked
+        running: desktop.inFocus !== null
         repeat: true
         onTriggered: desktop.refresh()
     }

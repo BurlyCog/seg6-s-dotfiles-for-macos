@@ -6,8 +6,6 @@ singleton Lyrics 1.0 Lyrics.qml
 Small 1.0 Small.qml
 DeskState 1.0 DeskState.qml
 DotView 1.0 DotView.qml
-LockAuth 1.0 LockAuth.qml
-LockFace 1.0 LockFace.qml
 Sheet 1.0 Sheet.qml
 TopLine 1.0 TopLine.qml
 BottomLine 1.0 BottomLine.qml

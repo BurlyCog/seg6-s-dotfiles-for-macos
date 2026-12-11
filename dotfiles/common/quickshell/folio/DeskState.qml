@@ -55,7 +55,7 @@ QtObject {
         const desk = output ? showing[output] : "";
         notedDesk = desk;
         notedBusy = windows.some(w => w.workspace === desk);
-        if (desk && !ShellState.locked && notedBusy) {
+        if (desk && notedBusy) {
             next = Logic.noteSpan(next, now, desk, Logic.deskName(windows, desk));
             const seen = Object.assign({}, lastSeen);
             seen[desk] = now;

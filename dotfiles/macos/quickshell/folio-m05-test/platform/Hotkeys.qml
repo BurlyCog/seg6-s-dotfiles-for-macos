@@ -42,14 +42,4 @@ Scope {
             ShellState.keys = !ShellState.keys;
         }
     }
-
-    GlobalShortcut {
-        name: "folioLock"
-        description: "Lock Folio overlay"
-        triggerDescription: "Alt + Escape"
-        onPressed: {
-            ShellState.asking = false;
-            ShellState.locked = true;
-        }
-    }
 }

@@ -228,7 +228,6 @@ function match(text, token) {
 }
 
 var commands = [
-    { id: "lock", verb: "Lock", name: "the screen", words: "lock screen" },
     { id: "sleep", verb: "Put", name: "the machine to sleep", words: "sleep suspend" },
     { id: "quiet", verb: "Keep", name: "notifications quiet", words: "quiet silence do not disturb dnd" },
     { id: "loud", verb: "Let", name: "notifications through", words: "loud notifications alerts" },

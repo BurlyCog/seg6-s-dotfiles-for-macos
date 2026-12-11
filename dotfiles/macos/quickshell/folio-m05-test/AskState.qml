@@ -56,10 +56,6 @@ Scope {
         } else if (result.kind === "command") {
             const player = Media.player;
             switch (result.command) {
-            case "lock":
-                ShellState.menuItem = null;
-                ShellState.locked = true;
-                break;
             case "quiet":
                 Notices.quiet = true;
                 break;
