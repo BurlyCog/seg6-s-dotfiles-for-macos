@@ -39,7 +39,6 @@ ShellRoot {
         }
     }
     TrayMenu {}
-    Lock {}
     Hotkeys {}
     Grants {}
 }
