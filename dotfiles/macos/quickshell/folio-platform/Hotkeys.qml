@@ -29,11 +29,4 @@ Scope {
             ShellState.keys = !ShellState.keys;
         }
     }
-    GlobalShortcut {
-        shortcut: "alt+escape"
-        onPressed: {
-            ShellState.asking = false;
-            ShellState.locked = true;
-        }
-    }
 }
